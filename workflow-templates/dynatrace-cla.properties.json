@@ -1,0 +1,6 @@
+
+{
+  "name": "Dynatrace CLA",
+  "description": "Requires the Dynatrace Individual CLA on pull requests from people outside Dynatrace.",
+  "iconName": "octicon shield-check"
+}
