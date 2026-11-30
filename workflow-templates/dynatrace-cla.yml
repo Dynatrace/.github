@@ -1,0 +1,27 @@
+
+# Requires the Dynatrace Individual CLA on pull requests.
+# The logic lives in Dynatrace/cla. Keep this workflow's name unique in the repo:
+# the CLA action looks up the workflow by name to re-run the check after someone signs.
+name: CLA
+
+on:
+  pull_request_target:
+    types: [opened, synchronize, reopened]
+  issue_comment:
+    types: [created]
+
+permissions:
+  actions: write
+  contents: read
+  pull-requests: write
+  statuses: write
+
+jobs:
+  cla:
+    name: CLA
+    if: github.event_name == 'pull_request_target' || github.event.issue.pull_request
+    uses: Dynatrace/cla/.github/workflows/icla.yml@v1
+    with:
+      app-id: ${{ vars.CLA_APP_ID }}
+    secrets:
+      app-private-key: ${{ secrets.CLA_APP_PRIVATE_KEY }}
